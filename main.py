@@ -188,6 +188,8 @@ def demo() -> None:
     print(g.lista_adjacencia())
     print("\nLeitura: cada cabo aparece nas duas listas (a-b e b-a), "
           "porque o grafo é não direcionado.")
+    print("Todo cabo tem latência, mas este modelo deixa o peso de fora: para saber quem "
+          "está ligado a quem, basta saber se a conexão existe.")
     pausa()
 
     titulo("2. A mesma rede como matriz de adjacência (gerada a partir da lista)")
@@ -234,7 +236,8 @@ def demo() -> None:
     print(p.matriz_str())
     print(f"\nLatência roteador -- switch-b: {p.peso('roteador', 'switch-b'):g} ms")
     print("\nLeitura: a matriz guarda o peso no lugar do 1; o 0 continua significando "
-          "'sem conexão' (por isso o peso precisa ser positivo).")
+          "'sem conexão' (por isso o peso precisa ser positivo). A latência entra no "
+          "modelo quando a pergunta envolve tempo, como comparar o atraso de dois caminhos.")
     pausa()
 
     titulo("7. Validações do grafo simples")

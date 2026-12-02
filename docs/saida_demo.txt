@@ -17,6 +17,7 @@ switch-lab1 -> pc-01, pc-02, switch-core, switch-lab2
 switch-lab2 -> impressora, pc-03, pc-04, switch-core, switch-lab1
 
 Leitura: cada cabo aparece nas duas listas (a-b e b-a), porque o grafo é não direcionado.
+Todo cabo tem latência, mas este modelo deixa o peso de fora: para saber quem está ligado a quem, basta saber se a conexão existe.
 
 ==================================================================
 2. A mesma rede como matriz de adjacência (gerada a partir da lista)
@@ -117,7 +118,7 @@ switch-b -> nas (3 ms), roteador (2 ms), servidor (5 ms)
 
 Latência roteador -- switch-b: 2 ms
 
-Leitura: a matriz guarda o peso no lugar do 1; o 0 continua significando 'sem conexão' (por isso o peso precisa ser positivo).
+Leitura: a matriz guarda o peso no lugar do 1; o 0 continua significando 'sem conexão' (por isso o peso precisa ser positivo). A latência entra no modelo quando a pergunta envolve tempo, como comparar o atraso de dois caminhos.
 
 ==================================================================
 7. Validações do grafo simples

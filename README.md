@@ -32,6 +32,12 @@ A rede principal (`dados/rede_exemplo.json`) é um grafo simples, não direciona
 Um cabo vale nos dois sentidos, não existe cabo ligando um equipamento a ele mesmo e dois
 equipamentos têm no máximo um cabo entre si.
 
+Todo enlace real tem latência, mesmo num laboratório. O modelo principal deixa o peso de fora
+porque as perguntas que ele responde (quem está ligado a quem, quais são os vizinhos de um
+equipamento, o que fica isolado quando um switch cai) só dependem de a conexão existir ou não.
+Quando a pergunta envolve tempo, como comparar o atraso de dois caminhos, a latência passa a
+importar e o modelo certo é a variação ponderada (`dados/rede_ponderada.json`).
+
 ## Estrutura escolhida: lista de adjacência
 
 Cada dispositivo guarda os seus vizinhos: `dict[str, dict[str, float]]` (dispositivo → {vizinho: peso}).
@@ -103,7 +109,7 @@ Formato JSON: `nome`, `direcionado`, `ponderado`, `dispositivos` (`nome`, `tipo`
 3. Consultar vizinhos do `switch-core`.
 4. Remover `switch-lab1` e ver `pc-01` e `pc-02` ficarem isolados (grau 0).
 5. Variação direcionada: matriz assimétrica, grau de entrada × saída.
-6. Variação ponderada: matriz com latências.
+6. Variação ponderada: matriz com latências, o modelo para perguntas que envolvem tempo.
 7. Validações do grafo simples (laço, repetida, peso ausente, inexistente).
 
 ## Estrutura do repositório
