@@ -86,7 +86,7 @@ Requisito: Python 3.9 ou superior (testado no 3.11, 3.12 e 3.13). Usa só a bibl
 python main.py                 # menu interativo, já com a rede de exemplo carregada
 python main.py --demo          # demonstração roteirizada em 7 passos
 python main.py --arquivo dados/rede_direcionada.json
-python -m unittest -v          # 27 testes
+python -m unittest -v          # 26 testes
 ```
 
 No Windows, use `py` no lugar de `python` se o comando `python` não for reconhecido.
