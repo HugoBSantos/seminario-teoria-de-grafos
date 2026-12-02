@@ -1,0 +1,29 @@
+{
+  "nome": "Rede do laboratório de informática",
+  "direcionado": false,
+  "ponderado": false,
+  "dispositivos": [
+    {"nome": "roteador", "tipo": "roteador"},
+    {"nome": "switch-core", "tipo": "switch"},
+    {"nome": "switch-lab1", "tipo": "switch"},
+    {"nome": "switch-lab2", "tipo": "switch"},
+    {"nome": "servidor", "tipo": "servidor"},
+    {"nome": "impressora", "tipo": "impressora"},
+    {"nome": "pc-01", "tipo": "computador"},
+    {"nome": "pc-02", "tipo": "computador"},
+    {"nome": "pc-03", "tipo": "computador"},
+    {"nome": "pc-04", "tipo": "computador"}
+  ],
+  "conexoes": [
+    {"origem": "roteador", "destino": "switch-core"},
+    {"origem": "switch-core", "destino": "servidor"},
+    {"origem": "switch-core", "destino": "switch-lab1"},
+    {"origem": "switch-core", "destino": "switch-lab2"},
+    {"origem": "switch-lab1", "destino": "switch-lab2"},
+    {"origem": "switch-lab1", "destino": "pc-01"},
+    {"origem": "switch-lab1", "destino": "pc-02"},
+    {"origem": "switch-lab2", "destino": "pc-03"},
+    {"origem": "switch-lab2", "destino": "pc-04"},
+    {"origem": "switch-lab2", "destino": "impressora"}
+  ]
+}

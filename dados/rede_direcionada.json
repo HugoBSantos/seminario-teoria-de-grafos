@@ -1,0 +1,24 @@
+{
+  "nome": "Fluxo de requisições de um serviço web",
+  "direcionado": true,
+  "ponderado": false,
+  "dispositivos": [
+    {"nome": "internet", "tipo": "externo"},
+    {"nome": "firewall", "tipo": "firewall"},
+    {"nome": "balanceador", "tipo": "balanceador"},
+    {"nome": "web-1", "tipo": "servidor"},
+    {"nome": "web-2", "tipo": "servidor"},
+    {"nome": "banco", "tipo": "banco de dados"},
+    {"nome": "cache", "tipo": "cache"}
+  ],
+  "conexoes": [
+    {"origem": "internet", "destino": "firewall"},
+    {"origem": "firewall", "destino": "balanceador"},
+    {"origem": "balanceador", "destino": "web-1"},
+    {"origem": "balanceador", "destino": "web-2"},
+    {"origem": "web-1", "destino": "banco"},
+    {"origem": "web-2", "destino": "banco"},
+    {"origem": "web-1", "destino": "cache"},
+    {"origem": "web-2", "destino": "cache"}
+  ]
+}

@@ -1,0 +1,130 @@
+
+==================================================================
+1. Rede de exemplo: grafo NÃO direcionado e NÃO ponderado
+==================================================================
+Rede do laboratório de informática
+
+Lista de adjacência (estrutura principal):
+impressora  -> switch-lab2
+pc-01       -> switch-lab1
+pc-02       -> switch-lab1
+pc-03       -> switch-lab2
+pc-04       -> switch-lab2
+roteador    -> switch-core
+servidor    -> switch-core
+switch-core -> roteador, servidor, switch-lab1, switch-lab2
+switch-lab1 -> pc-01, pc-02, switch-core, switch-lab2
+switch-lab2 -> impressora, pc-03, pc-04, switch-core, switch-lab1
+
+Leitura: cada cabo aparece nas duas listas (a-b e b-a), porque o grafo é não direcionado.
+
+==================================================================
+2. A mesma rede como matriz de adjacência (gerada a partir da lista)
+==================================================================
+               0 1 2 3 4 5 6 7 8 9
+0 impressora   0 0 0 0 0 0 0 0 0 1
+1 pc-01        0 0 0 0 0 0 0 0 1 0
+2 pc-02        0 0 0 0 0 0 0 0 1 0
+3 pc-03        0 0 0 0 0 0 0 0 0 1
+4 pc-04        0 0 0 0 0 0 0 0 0 1
+5 roteador     0 0 0 0 0 0 0 1 0 0
+6 servidor     0 0 0 0 0 0 0 1 0 0
+7 switch-core  0 0 0 0 0 1 1 0 1 1
+8 switch-lab1  0 1 1 0 0 0 0 1 0 1
+9 switch-lab2  1 0 0 1 1 0 0 1 1 0
+
+Rede: Rede do laboratório de informática
+Tipo de grafo: não direcionado, não ponderado
+Dispositivos (V): 10
+Conexões (E): 10
+Densidade: 22.2%
+Dispositivos isolados: nenhum
+Armazenamento na lista:  30 entradas (V + 20 arcos)
+Armazenamento na matriz: 100 células (V x V), 80 zeradas (80.0%)
+
+Leitura: a matriz é simétrica e quase toda zerada. Rede esparsa: a lista guarda só o que existe.
+
+==================================================================
+3. Consultar vizinhos de 'switch-core'
+==================================================================
+Vizinhos: roteador, servidor, switch-lab1, switch-lab2
+Grau: 4
+
+Leitura: na lista, os vizinhos saem em O(grau). Na matriz seria preciso percorrer uma linha inteira, O(V).
+
+==================================================================
+4. Remover 'switch-lab1' (falha de equipamento)
+==================================================================
+Conexões removidas junto: 4
+Dispositivos isolados: pc-01, pc-02
+
+impressora  -> switch-lab2
+pc-01       -> (sem conexões)
+pc-02       -> (sem conexões)
+pc-03       -> switch-lab2
+pc-04       -> switch-lab2
+roteador    -> switch-core
+servidor    -> switch-core
+switch-core -> roteador, servidor, switch-lab2
+switch-lab2 -> impressora, pc-03, pc-04, switch-core
+
+Leitura: pc-01 e pc-02 só se ligavam a esse switch, então ficaram com grau 0. O resto da rede continua conectado porque switch-lab2 tem ligação direta com switch-core; o enlace redundante switch-lab1 -- switch-lab2 se perdeu com o switch.
+
+==================================================================
+5. Variação DIRECIONADA: fluxo de requisições de um serviço web
+==================================================================
+balanceador -> web-1, web-2
+banco       -> (sem conexões)
+cache       -> (sem conexões)
+firewall    -> balanceador
+internet    -> firewall
+web-1       -> banco, cache
+web-2       -> banco, cache
+
+Saída de 'web-1':   banco, cache
+Entrada de 'web-1': balanceador
+Saída de 'banco':   (nenhum)
+Entrada de 'banco': web-1, web-2
+
+               0 1 2 3 4 5 6
+0 balanceador  0 0 0 0 0 1 1
+1 banco        0 0 0 0 0 0 0
+2 cache        0 0 0 0 0 0 0
+3 firewall     1 0 0 0 0 0 0
+4 internet     0 0 0 1 0 0 0
+5 web-1        0 1 1 0 0 0 0
+6 web-2        0 1 1 0 0 0 0
+
+Leitura: a matriz deixa de ser simétrica. 'banco' só recebe (grau de saída 0) e achar quem aponta para ele exige varrer todas as listas.
+
+==================================================================
+6. Variação PONDERADA: latência (ms) em cada enlace
+==================================================================
+nas      -> switch-b (3 ms)
+pc-ti    -> switch-a (1.5 ms)
+roteador -> switch-a (1 ms), switch-b (2 ms)
+servidor -> switch-a (1 ms), switch-b (5 ms)
+switch-a -> pc-ti (1.5 ms), roteador (1 ms), servidor (1 ms)
+switch-b -> nas (3 ms), roteador (2 ms), servidor (5 ms)
+
+              0   1   2   3   4   5
+0 nas         0   0   0   0   0   3
+1 pc-ti       0   0   0   0 1.5   0
+2 roteador    0   0   0   0   1   2
+3 servidor    0   0   0   0   1   5
+4 switch-a    0 1.5   1   1   0   0
+5 switch-b    3   0   2   5   0   0
+
+Latência roteador -- switch-b: 2 ms
+
+Leitura: a matriz guarda o peso no lugar do 1; o 0 continua significando 'sem conexão' (por isso o peso precisa ser positivo).
+
+==================================================================
+7. Validações do grafo simples
+==================================================================
+  laço roteador -- roteador: recusado (laço não permitido: um dispositivo não se conecta a si mesmo)
+  conexão repetida roteador -- switch-a: recusado (a conexão entre 'roteador' e 'switch-a' já existe)
+  peso ausente em rede ponderada: recusado (informe o peso (latência em ms) da conexão)
+  dispositivo inexistente: recusado (dispositivo 'fantasma' não encontrado)
+
+Fim da demonstração.

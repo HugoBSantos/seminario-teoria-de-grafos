@@ -1,0 +1,21 @@
+{
+  "nome": "Latência entre equipamentos (ms)",
+  "direcionado": false,
+  "ponderado": true,
+  "dispositivos": [
+    {"nome": "roteador", "tipo": "roteador"},
+    {"nome": "switch-a", "tipo": "switch"},
+    {"nome": "switch-b", "tipo": "switch"},
+    {"nome": "servidor", "tipo": "servidor"},
+    {"nome": "nas", "tipo": "armazenamento"},
+    {"nome": "pc-ti", "tipo": "computador"}
+  ],
+  "conexoes": [
+    {"origem": "roteador", "destino": "switch-a", "peso": 1},
+    {"origem": "roteador", "destino": "switch-b", "peso": 2},
+    {"origem": "switch-a", "destino": "servidor", "peso": 1},
+    {"origem": "switch-b", "destino": "servidor", "peso": 5},
+    {"origem": "switch-b", "destino": "nas", "peso": 3},
+    {"origem": "switch-a", "destino": "pc-ti", "peso": 1.5}
+  ]
+}
